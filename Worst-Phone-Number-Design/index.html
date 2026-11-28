@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enter Phone Number</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Phone Number Entry</h1>
+  </header>
+
+  <main>
+    <section class="phone-section" aria-labelledby="phone-heading">
+      <h2 id="phone-heading">Your Phone Number</h2>
+
+      <div id="phone-display" class="phone-display" role="group" aria-label="Phone number, 10 digits">
+        <span class="phone-sep" aria-hidden="true">(</span>
+        <span class="phone-group">
+          <span class="digit-box" data-index="0"></span>
+          <span class="digit-box" data-index="1"></span>
+          <span class="digit-box" data-index="2"></span>
+        </span>
+        <span class="phone-sep" aria-hidden="true">)</span>
+        <span class="phone-group">
+          <span class="digit-box" data-index="3"></span>
+          <span class="digit-box" data-index="4"></span>
+          <span class="digit-box" data-index="5"></span>
+        </span>
+        <span class="phone-sep" aria-hidden="true">-</span>
+        <span class="phone-group">
+          <span class="digit-box" data-index="6"></span>
+          <span class="digit-box" data-index="7"></span>
+          <span class="digit-box" data-index="8"></span>
+          <span class="digit-box" data-index="9"></span>
+        </span>
+      </div>
+
+      <p id="progress" class="progress" aria-live="polite">Digit 1 of 10</p>
+    </section>
+
+    <section class="digit-section" aria-labelledby="digit-heading">
+      <h2 id="digit-heading">Proposed Digit</h2>
+      <p id="candidate-digit" class="candidate-digit">0</p>
+      <p class="question">Would you like to proceed with this digit?</p>
+
+      <div id="button-arena" class="button-arena">
+        <button type="button" id="yes-btn" class="choice-btn choice-btn--yes">YES</button>
+        <button type="button" id="no-btn" class="choice-btn choice-btn--no">NO</button>
+      </div>
+    </section>
+
+    <section id="complete-message" class="complete-section" hidden>
+      <h2>Phone Number Complete</h2>
+      <p>Congratulations. That was probably not worth it.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Please enter your number carefully.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
