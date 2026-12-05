@@ -502,3 +502,90 @@ section h2 {
     font-size: 1.1rem;
   }
 }
+
+
+/* ---------- Reset button + tighter fit patch ---------- */
+
+/* RESET: stationary, centered under the arena.
+   Not a .choice-btn, so it isn't absolutely positioned. */
+.reset-btn {
+  flex: 0 0 auto;
+  align-self: stretch;
+  margin-top: 0.4rem;
+  padding: 0.3rem 1.25rem;
+  background-color: #d6d6d6;  /* a bit lighter than YES/NO so it isn't confused with them */
+  color: var(--black);
+  font-family: Verdana, Geneva, Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  border: 3px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  border-radius: 0;
+  box-shadow: 1px 1px 0 var(--black);
+}
+
+.reset-btn:active {
+  border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark);
+  box-shadow: none;
+  transform: translate(2px, 2px); /* shifts the look of the button without affecting layout */
+}
+
+.reset-btn:focus-visible {
+  outline: 1px dotted var(--black);
+  outline-offset: -6px;
+}
+
+/* Make room: arena can shrink further, buttons scale with screen height */
+.button-arena {
+  min-height: 0;
+}
+
+:root {
+  --btn-h: clamp(32px, 7vh, 44px);
+}
+
+/* Don't let a stray pixel create a scrollbar */
+html,
+body {
+  overflow: hidden;
+}
+
+/* Short screens (small phones, short laptop windows): tighten everything */
+@media (max-height: 650px) {
+  body { padding: 0.25rem 0.5rem; }
+
+  .site-header { padding: 0.25rem 0.75rem; margin-bottom: 0.25rem; }
+  .site-header h1 { font-size: 1rem; }
+
+  section { padding: 0.3rem 0.5rem; margin-bottom: 0.25rem; }
+  section h2 { font-size: 0.9rem; margin-bottom: 0.1rem; }
+
+  :root {
+    --box-h: 40px;
+  }
+
+  .phone-display { padding: 0.25rem; }
+  .candidate-digit { font-size: 2rem; }
+  .question { font-size: 0.9rem; margin: 0.1rem 0; }
+  .progress { font-size: 0.75rem; margin-top: 0.15rem; }
+
+  .reset-btn {
+    margin-top: 0.25rem;
+    padding: 0.2rem 1rem;
+    font-size: 0.75rem;
+  }
+
+  .site-footer { margin-top: 0.25rem; padding: 0.1rem; font-size: 0.7rem; }
+  .site-footer p { margin: 0; }
+}
+
+@media (min-width: 700px) and (max-height: 650px) {
+  :root {
+    --box-w: 36px;
+    --box-h: 44px;
+  }
+
+  .site-header h1 { font-size: 1.2rem; }
+  .candidate-digit { font-size: 2.25rem; }
+}

@@ -4,6 +4,7 @@ const noButton = document.getElementById("no-btn");
 const yesButton = document.getElementById("yes-btn");
 const digitBoxes = document.querySelectorAll(".digit-box");
 const buttonArena = document.getElementById("button-arena");
+const resetButton = document.getElementById("reset-btn");
 
 
 // List of confirmed digits
@@ -17,8 +18,21 @@ function getRandomDigit() {
   return Math.floor(Math.random() * 10);
 }
 
-// Actually put it on the page
-candidateDigit.textContent = getRandomDigit();
+
+// STUFF FOR MAKING THE BUTTONS CHANGE POSITIONS WHEN CLICKED
+
+// Return random position from 0-1
+function getRandomPosition() {
+  return Math.random();
+}
+
+// Give both buttons new random positions
+function moveButtons() {
+  buttonArena.style.setProperty("--yes-x", getRandomPosition());
+  buttonArena.style.setProperty("--yes-y", getRandomPosition());
+  buttonArena.style.setProperty("--no-x", getRandomPosition());
+  buttonArena.style.setProperty("--no-y", getRandomPosition());
+}
 
 
 // GENERATING A NEW RANDOM DIGIT WHEN THE "NO" BUTTON IS CLICKED
@@ -26,6 +40,7 @@ candidateDigit.textContent = getRandomDigit();
 // Pick a digit and show it on the page
 function showNewDigit() {
     candidateDigit.textContent = getRandomDigit();
+    moveButtons();
 }
 
 
@@ -49,11 +64,26 @@ function confirmDigit() {
 }
 
 
+// RESET BUTTON FUNCTIONALITY
+function resetNumber() {
+    // Empty the list of confirmed digits so far
+    phoneDigits = [];
+
+    // Clear all the digit boxes
+    digitBoxes.forEach(function (box) {
+        box.textContent = "";
+    });
+}
+
+
 // Run the function showNewDigit when the "NO" button is clicked
 noButton.addEventListener("click", showNewDigit);
 
 // Run the function confirmDigit when the "YES" button is clicked
 yesButton.addEventListener("click", confirmDigit);
+
+// Run the function resetNumber when the "RESET" button is clicked
+resetButton.addEventListener("click", resetNumber);
 
 // Show the first digit when the page loads
 // I'm not sure if this is necessary
