@@ -26,12 +26,23 @@ function getRandomPosition() {
   return Math.random();
 }
 
-// Give both buttons new random positions
+// Give both buttons new random positionsthat don't overlap
 function moveButtons() {
-  buttonArena.style.setProperty("--yes-x", getRandomPosition());
-  buttonArena.style.setProperty("--yes-y", getRandomPosition());
-  buttonArena.style.setProperty("--no-x", getRandomPosition());
-  buttonArena.style.setProperty("--no-y", getRandomPosition());
+  let yesX = getRandomPosition();
+  let yesY = getRandomPosition();
+  let noX = getRandomPosition();
+  let noY = getRandomPosition();
+
+  // While NO is too close to YES both sideways AND up/down, pick a new spot for NO
+  while (Math.abs(yesX - noX) < 0.25 && Math.abs(yesY - noY) < 0.25) {
+    noX = getRandomPosition();
+    noY = getRandomPosition();
+  }
+
+  buttonArena.style.setProperty("--yes-x", yesX);
+  buttonArena.style.setProperty("--yes-y", yesY);
+  buttonArena.style.setProperty("--no-x", noX);
+  buttonArena.style.setProperty("--no-y", noY);
 }
 
 
@@ -70,11 +81,13 @@ function resetNumber() {
     phoneDigits = [];
 
     // Clear all the digit boxes
-    digitBoxes.forEach(function (box) {
-        box.textContent = "";
-    });
+    for (let i = 0; i < digitBoxes.length; i++) {
+    digitBoxes[i].textContent = "";
+    }
 }
 
+
+// EVENT LISTENERS FOR CLICKS
 
 // Run the function showNewDigit when the "NO" button is clicked
 noButton.addEventListener("click", showNewDigit);
