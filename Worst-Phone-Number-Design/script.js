@@ -5,6 +5,9 @@ const yesButton = document.getElementById("yes-btn");
 const digitBoxes = document.querySelectorAll(".digit-box");
 const buttonArena = document.getElementById("button-arena");
 const resetButton = document.getElementById("reset-btn");
+const submitButton = document.getElementById("submit-btn");
+const submitDialog = document.getElementById("submit-popup");
+const popupCloseButton = document.getElementById("popup-close");
 
 
 // List of confirmed digits
@@ -70,6 +73,11 @@ function confirmDigit() {
     // Remember the digit
     phoneDigits.push(digit);
 
+    // If that was the 10th digit, turn "SUBMIT" button on (it's disabled to start)
+    if (phoneDigits.length === 10) {
+        submitButton.disabled = false;
+    }
+
     // Generate the next candidate digit
     showNewDigit();
 }
@@ -84,6 +92,22 @@ function resetNumber() {
     for (let i = 0; i < digitBoxes.length; i++) {
     digitBoxes[i].textContent = "";
     }
+
+    // Turn "SUBMIT" button back off
+    submitButton.disabled = true;
+}
+
+
+// SUBMIT BUTTON FUNCTIONALITY
+function submitNumber() {
+    submitDialog.showModal();
+}
+
+
+//MAKE THE POP-UP "X" BUTTON RESET THE PAGE AND CLOSE THE POP-UP
+function closePopupAndReset() {
+    submitDialog.close();
+    resetNumber();
 }
 
 
@@ -98,7 +122,14 @@ yesButton.addEventListener("click", confirmDigit);
 // Run the function resetNumber when the "RESET" button is clicked
 resetButton.addEventListener("click", resetNumber);
 
+// Run the function submitNumber when the "SUBMIT" button is clicked
+submitButton.addEventListener("click", submitNumber);
+
+// Run the function closePopupAndReset when the "X" button on the pop-up is clicked
+popupCloseButton.addEventListener("click", closePopupAndReset);
+
 // Show the first digit when the page loads
-// I'm not sure if this is necessary
+// I'm not sure if this is necessary at the end but I'm keeping it here for now since the page works fine
 showNewDigit();
+
 

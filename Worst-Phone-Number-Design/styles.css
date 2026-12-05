@@ -589,3 +589,132 @@ body {
   .site-header h1 { font-size: 1.2rem; }
   .candidate-digit { font-size: 2.25rem; }
 }
+
+
+/* ---------- RESET + SUBMIT side-by-side row ---------- */
+
+.action-row {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 4px;                /* the tiny gap between the buttons */
+  margin-top: 0.4rem;      /* spacing moved here from the buttons */
+}
+
+/* Each button takes exactly half the row (minus half the gap) */
+.action-row .reset-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-top: 0;
+}
+
+/* Keep the tighter spacing on short screens */
+@media (max-height: 650px) {
+  .action-row {
+    margin-top: 0.25rem;
+  }
+}
+
+
+/* SUBMIT looks inactive until all 10 digits are entered */
+.submit-btn:disabled {
+  color: var(--mid-gray);
+  cursor: not-allowed;
+}
+
+
+
+
+/* ---------- Submit pop-up ---------- */
+
+.popup {
+  width: min(88vw, 320px);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  background-color: #f4f4f4;
+  color: var(--black);
+  font-family: Verdana, Geneva, Arial, sans-serif;
+  text-align: center;
+  border: 2px solid;
+  border-color: #ffffff #5a5a5a #5a5a5a #ffffff;
+  box-shadow: 3px 3px 0 var(--black);
+}
+
+.popup::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Slim dark gray bar that holds only the X button, on the right */
+.popup-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0.3rem 0.4rem;
+  background-color: #3a3a3a;
+  border-bottom: 4px solid #8a8a8a;
+}
+
+/* Little X button: same bevel as the other buttons */
+.popup-close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--button-gray);
+  color: var(--black);
+  font-family: Verdana, Geneva, Arial, sans-serif;
+  font-size: 1.1rem;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+  border: 2px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  border-radius: 0;
+}
+
+.popup-close:active {
+  border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark);
+  transform: translate(1px, 1px);
+}
+
+.popup-close:focus-visible {
+  outline: 1px dotted var(--black);
+  outline-offset: -5px;
+}
+
+.popup-body {
+  padding: 1.5rem 1rem;
+}
+
+.popup-message {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* ---------- Desktop (~1200px) ---------- */
+@media (min-width: 700px) {
+  .popup {
+    width: 400px;
+  }
+
+  .popup-bar {
+    padding: 0.4rem 0.5rem;
+  }
+
+  .popup-close {
+    width: 34px;
+    height: 34px;
+    font-size: 1.3rem;
+  }
+
+  .popup-body {
+    padding: 2rem 1.5rem;
+  }
+
+  .popup-message {
+    font-size: 1.3rem;
+  }
+}
