@@ -41,7 +41,7 @@
 
     <section class="digit-section" aria-labelledby="digit-heading">
       <h2 id="digit-heading">Proposed Digit</h2>
-      <p id="candidate-digit" class="candidate-digit">0</p>
+      <p id="candidate-digit" class="candidate-digit"></p>
       <p class="question">Would you like to proceed with this digit?</p>
 
       <div id="button-arena" class="button-arena">
@@ -72,6 +72,27 @@
 
     <div class="popup-body">
       <p id="popup-message" class="popup-message">Phone number submitted. Thank you!</p>
+    </div>
+  </dialog>
+
+  
+  //CAPTCHA
+  <dialog id="captcha-popup" class="popup captcha-popup" aria-labelledby="captcha-title" aria-describedby="captcha-message">
+    <div class="popup-bar">
+      <h2 id="captcha-title" class="captcha-title">Verification Required</h2>
+    </div>
+
+    <div id="captcha-form" class="popup-body captcha-body">
+      <p id="captcha-message" class="captcha-message">
+        You've clicked "NO" so many times that I think you might be a bot or something. Prove me wrong by typing: "I am a human"
+      </p>
+
+      <label for="captcha-input" class="captcha-label">Type the phrase here:</label>
+      <input type="text" id="captcha-input" class="captcha-input" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+      <p id="captcha-error" class="captcha-error" role="alert" hidden>That's not quite right. Try again.</p>
+
+      <button type="submit" id="captcha-submit" class="captcha-submit">VERIFY</button>
     </div>
   </dialog>
 

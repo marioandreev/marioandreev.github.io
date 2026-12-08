@@ -718,3 +718,210 @@ body {
     font-size: 1.3rem;
   }
 }
+
+
+
+/* ---------- Serif patch: Times New Roman everywhere except the digits ---------- */
+
+body,
+.site-header h1,
+h2,
+.choice-btn,
+.reset-btn,
+.popup,
+.popup-close {
+  font-family: "Times New Roman", Times, serif;
+}
+
+/* Times looks smaller than Verdana at the same size, so nudge things up */
+body {
+  font-size: 1.1rem;
+}
+
+.site-header h1 {
+  font-size: 1.35rem;
+}
+
+h2,
+section h2 {
+  font-size: 1.1rem;
+}
+
+.question {
+  font-size: 1.05rem;
+}
+
+.progress {
+  font-size: 0.95rem;
+}
+
+.choice-btn {
+  font-size: 1.15rem;
+}
+
+.reset-btn {
+  font-size: 1rem;
+}
+
+.site-footer {
+  font-size: 0.9rem;
+}
+
+.popup-message {
+  font-size: 1.2rem;
+}
+
+@media (min-width: 700px) {
+  .site-header h1 { font-size: 1.8rem; }
+  h2,
+  section h2 { font-size: 1.25rem; }
+  .question { font-size: 1.2rem; }
+  .choice-btn { font-size: 1.4rem; }
+  .popup-message { font-size: 1.45rem; }
+}
+
+/* Keep short screens compact so nothing gets clipped */
+@media (max-height: 650px) {
+  .site-header h1 { font-size: 1.1rem; }
+  h2,
+  section h2 { font-size: 0.95rem; }
+  .question { font-size: 0.95rem; }
+  .progress { font-size: 0.8rem; }
+  .reset-btn { font-size: 0.85rem; }
+  .site-footer { font-size: 0.75rem; }
+}
+
+
+
+/* ---------- CAPTCHA pop-up ---------- */
+
+.captcha-popup {
+  width: min(92vw, 360px);
+  overflow-y: auto;  /* fallback so nothing gets clipped on very short screens */
+}
+
+/* The bar is title-only here, so left-align it */
+.captcha-popup .popup-bar {
+  justify-content: flex-start;
+  padding: 0.4rem 0.75rem;
+}
+
+.captcha-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.captcha-body {
+  padding: 1rem;
+}
+
+.captcha-message {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.captcha-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: bold;
+  text-align: left;
+}
+
+/* Text field: sunken, like the phone display */
+.captcha-input {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  background-color: var(--white);
+  color: var(--black);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.1rem;
+  border: 2px solid;
+  border-color: #7a7a7a #d0d0d0 #d0d0d0 #7a7a7a;
+  border-radius: 0;
+}
+
+.captcha-input:focus {
+  outline: 1px dotted var(--black);
+  outline-offset: -5px;
+}
+
+/* Shown by JS (remove the hidden attribute) after a wrong attempt */
+.captcha-error {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--dark-gray);
+  text-align: left;
+}
+
+/* Same raised bevel as the other buttons, full width */
+.captcha-submit {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.4rem 1rem;
+  background-color: var(--button-gray);
+  color: var(--black);
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  border: 3px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  border-radius: 0;
+  box-shadow: 1px 1px 0 var(--black);
+}
+
+.captcha-submit:active {
+  border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark);
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+.captcha-submit:focus-visible {
+  outline: 1px dotted var(--black);
+  outline-offset: -6px;
+}
+
+/* ---------- Desktop (~1200px) ---------- */
+@media (min-width: 700px) {
+  .captcha-popup {
+    width: 460px;
+  }
+
+  .captcha-popup .popup-bar {
+    padding: 0.5rem 1rem;
+  }
+
+  .captcha-title {
+    font-size: 1.3rem;
+  }
+
+  .captcha-body {
+    padding: 1.5rem;
+  }
+
+  .captcha-message {
+    font-size: 1.2rem;
+  }
+
+  .captcha-label {
+    font-size: 1.05rem;
+  }
+
+  .captcha-input {
+    font-size: 1.3rem;
+    padding: 0.6rem;
+  }
+
+  .captcha-submit {
+    font-size: 1.25rem;
+    padding: 0.5rem 1rem;
+  }
+}
