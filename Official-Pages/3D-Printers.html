@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Printers | ATLAS BTU Lab</title>
+    <link rel="icon" type="image/jpeg" href="../Assets/BTU-Logo.jpg">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+  </head>
+
+
+  <style>
+      .PURPLE {
+        color: var(--color-3dprinters);
+      }
+    </style>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+        <a class="brand" href="index.html" aria-current="page">
+    <img src="../Assets/BTU-Logo.jpg" alt="" width="48" height="48">
+    <span>ATLAS | BTU LAB</span>
+  </a>
+
+  <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-label="Menu" />
+  <label for="nav-toggle" class="nav-toggle"></label>
+
+
+  <nav class="nav" aria-label="Main">
+    <ul class="nav-list">
+      
+      <li class="group-home">
+        <a href="index.html">Home</a>
+      </li>
+      
+      <li class="group-equipment">
+        <details name="nav-group">
+          <summary>Equipment</summary>
+          <ul class="dropdown">
+            <li><a href="Tools.html">Tools</a></li>
+            <li><a href="Wood-Shop.html">Wood Shop</a></li>
+            <li><a href="Sewing-Textiles.html">Sewing &amp; Textiles</a></li>
+            <li><a href="Electronics.html">Electronics</a></li>
+            <li><a href="Lasers.html">Lasers!</a></li>
+            <li><a href="3D-Printers.html">3D Printers</a></li>
+            <li><a href="CNC.html">CNC</a></li>
+          </ul>
+        </details>
+      </li>
+
+      <li class="group-community">
+        <details name="nav-group">
+          <summary>Community</summary>
+          <ul class="dropdown">
+            <li><a href="Mischief-Makers.html">BTU Mischief Makers</a></li>
+            <li><a href="Faculty.html">Faculty</a></li>
+            <li><a href="workshops.html">Workshops</a></li>
+            <li><a href="blow-things-up.html">Help Us Blow Things Up</a></li>
+          </ul>
+        </details>
+      </li>
+
+      <li class="group-visiting">
+        <details name="nav-group">
+          <summary>Visiting Info</summary>
+          <ul class="dropdown">
+            <li><a href="calendar.html">BTU Lab Calendar</a></li>
+            <li><a href="rules.html">Lab Rules &amp; Policies</a></li>
+          </ul>
+        </details>
+      </li>
+    </ul>
+  </nav>
+    </header>
+
+    <main id="main" class="equip-page theme-3dprinters">
+<img class="fade-photo" src="../Assets/BTU-3dprinters.jpg" alt="3D printers available for use in the BTU Lab" width="600" height="400">
+
+      <!-- 1. TITLE BAND: colored by the page theme. Pick ONE badge (see notes at bottom). -->
+      <div class="page-band">
+        <h1>3D Printers</h1>
+        <p class="badge">Orientation required</p>
+      </div>
+
+      <!-- 2. IMAGE + DESCRIPTION: text on the left, image on the right at laptop width -->
+      <section class="feature feature--flip">
+        <div>
+          <h2>3D Printing equipment and materials are labeled <span class="PURPLE">PURPLE</span></h2>
+          <!-- Need to link mishchief maker text in <p> below -->
+          <p>3D Printers located in the main space are for intended use only! Additional 3D printers are available for experimentation. Contact a Mischief Maker to set it up. We got you!</p>
+        </div>
+      </section>
+
+      <!-- 3. GETTING ACCESS: same block on every page, only the wording changes -->
+      <section class="access">
+        <h2>Getting access</h2>
+        <p>3D Printing requires an orientation and is also the subject of some workshops. See both on the BTU Lab Calendar </p>
+        <a class="button" href="calendar.html">View orientation schedule</a>
+      </section>
+
+      <!-- 4. WHO CAN USE IT: identical structure on every page -->
+      <section>
+        <h2>Who can use it</h2>
+        <div class="card-grid card-grid--3">
+          <div class="card">
+            <h3>Faculty</h3>
+            <p>Class assignments requiring 3D printing should be coordinated by LAs, TAs, or instructors. (Questions: "zack.weaver@colorado.edu")</p>
+          </div>
+          <div class="card">
+            <h3>Students</h3>
+            <p>Assistance with 3D Printing for class assignments should be coordinated with class LAs or TAs first, then "BTU Mischief Makers", if available.</p>
+          </div>
+          <div class="card">
+            <h3>Everybody</h3>
+            <p>3D printing hardware/software update frequently! Make sure you stay up to date, too.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. EQUIPMENT AND SUPPLIES -->
+      <section>
+        <h2>"Intended" Use and Equipment</h2>
+        <div class="card-grid card-grid--2">
+          <div class="card">
+            <h3>Intended Use of BTU Lab 3D Printers</h3>
+            <ul>
+              <li>Do not alter any part of the machine.</li>
+              <li>BTU uses PLA and ABS material, only. <strong>UNLESS</strong> other materials are <i>agreed upon with BTU staff</i>.</li>
+              <li>Do not train yourself on the use of the machine. There's more to it than YouTube thinks... We're here to help you learn, hands on.</li>
+              <li>Do not use third-party slicing software. Use Prusa Slicer, as specified for each machine.</li>
+              <li>***We are updating our file management system to streamline your work. For now, please work directly with BTU staff to get your parts going.***</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Equipment and Supplies</h3>
+            <ul>
+              <li>Prusa Mk4 FDM printer (x3)</li>
+              <li>Prusa Mk3S+ FDM printer (x3)</li>
+              <li>Prusa MINI2 FDM printer (x4)</li>
+              <li>Additional FDM printers available for experimental projects. See staff!</li>
+              <li>1.75mm PLA filament (black, and random colors)</li>
+              <li>1.75mm ABS filament (black, and random colors)</li>
+              <li><strong>Additional materials allowed only with staff approval.</strong></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. POLICIES (OPTIONAL): delete this whole section on pages without policies.
+              One <details> per topic; add the "open" attribute to the first one if you like. -->
+      <!-- <section class="policies">
+        <h2>[Equipment name] policies</h2>
+
+        <details>
+          <summary>[Policy topic, e.g. Safety gear]</summary>
+          <div class="policy-body">
+            <p>[Policy text.]</p>
+            <ul>
+              <li>[Rule]</li>
+              <li>[Rule]</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>[Policy topic, e.g. Cleanup]</summary>
+          <div class="policy-body">
+            <p>[Policy text.]</p>
+          </div>
+        </details>
+      </section> -->
+
+    </main>
+
+    <!-- Copy the footer from Template.html -->
+    <footer class="site-footer">
+      <p>
+        Materials: <strong>BTU LAB IS NOT A FREE SUPPLY STORE.</strong> But there are many ways to barter, including displaying your work in BTU, tagging us in social media, offering workshops, volunteering to organize supplies, and more. If you need something, we ask that you give something in return.
+      </p>
+      <p>
+        Note that this is not the official BTU website. This is a redesign project for CU Boulder's ATLS 2200 class.
+      </p>
+    </footer>
+
+    <!--
+      NOTES: swap these in for the badge (step 1) and the "Getting access" block (step 3).
+
+      Training by request:
+        <p class="badge">Training by request</p>
+        <p>[Say what the training covers, who to ask, and how long it takes.]</p>
+        <a class="button" href="mailto:atlasbtulab@gmail.com">Request training</a>
+
+      Open access:
+        <p class="badge">Open access</p>
+        <p>[Say that no training is needed, and mention any basic rules.]</p>
+        (no button)
+    -->
+  </body>
+</html>
