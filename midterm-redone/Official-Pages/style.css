@@ -843,20 +843,6 @@ address {
 }
 
 
-/* shake, home page only */
-@keyframes shake {
-  0% { transform: translateX(0); }
-  25% { transform: translateX(-10px); }
-  50% { transform: translateX(10px); }
-  75% { transform: translateX(-10px); }
-  100% { transform: translateX(0); }
-}
-
-.shake-page main {
-  animation: shake 0.3s 0.5s;
-  overflow-x: hidden;
-}
-
 /*This is to put BTU Lab in the middle of the picture*/
 .hero {
   position: relative;
