@@ -198,6 +198,12 @@ h3 {
 
 main {
   padding: var(--spacing-lg) var(--page-gutter);
+  .home-page {
+  padding: 0 0 var(--spacing-lg);
+}
+.home-page > :not(.hero) {
+  margin-inline: var(--page-gutter);
+}
 }
 
 .skip-link {
@@ -442,12 +448,40 @@ main a.button:hover {
 
 /* ---------- 4. HOME PAGE ---------- */
 
-.home-hero {
-  width: 100%;
-  height: clamp(220px, 40vw, 480px);
-  object-fit: cover;
-  border-radius: var(--radius-md);
+.hero {
+  position: relative;
+  min-height: calc(100vh - 72px);
+  min-height: calc(100svh - 72px);
+  display: flex;
+  align-items: center;
+  padding: 3rem clamp(1.5rem, 6vw, 6rem);
+  overflow: hidden;
 }
+
+.home-hero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+
+/*Gradient for image */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.5) 50%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  pointer-events: none;
+}
+
 
 .intro {
   margin-block: var(--spacing-xl);
@@ -843,21 +877,30 @@ address {
 }
 
 
-/*This is to put BTU Lab in the middle of the picture*/
-.hero {
-  position: relative;
-}
 
 .hero-title {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  position: relative;
+  z-index: 1;
   margin: 0;
+
+  font-family: var(--font-primary);
+  font-size: clamp(3.25rem, 12vw, 11rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.065em;
+
   color: white;
-  font-size: 4rem;
-  text-shadow: 0 2px 8px black;
+  text-align: left;
 }
+
+@media (max-width: 767px) {
+  .hero-title {
+    font-size: 18vw;
+    line-height: 1.8;
+    letter-spacing: -0.06em;
+  }
+}
+
 
 @keyframes boom {
   0% { transform: scale(0); }
@@ -877,4 +920,20 @@ address {
 /* equipment pages: text uses the full width */
 .equip-page .feature {
   grid-template-columns: 1fr;
+}
+
+
+/* Making the top image take up the whole screen */
+
+main.home-page {
+  padding: 0;
+}
+
+.home-page > .hero {
+  margin: 0;
+  width: 100%;
+}
+
+.home-page > :not(.hero) {
+  margin-inline: var(--page-gutter);
 }
