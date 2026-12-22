@@ -446,6 +446,30 @@ main a.button:hover {
   }
 }
 
+/* Laptop nav text */
+@media (min-width: 768px) {
+  .nav summary,
+  .nav-list > li > a {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+
+/* Make nav buttons fill the header height */
+@media (min-width: 768px) {
+  .nav-list details,
+  .nav summary,
+  .nav-list > li > a {
+    height: 100%;
+  }
+  .brand img { height: 40px; }
+}
+
+
+
 /* ---------- 4. HOME PAGE ---------- */
 
 .hero {
@@ -467,6 +491,14 @@ main a.button:hover {
   object-position: center;
   border-radius: 0;
 }
+
+/* Narrow screens: shift the crop toward the button */
+@media (max-width: 767px) {
+  .home-hero {
+    object-position: 65% center;
+  }
+}
+
 
 /*Gradient for image */
 .hero::after {
@@ -871,10 +903,13 @@ address {
   border-radius: var(--radius-md);
 }
 
-/* home page only: pops in */
-.pop-photo {
-  animation: boom 0.6s;
+/* home page only: hero image pops in
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero {
+    animation: boom 0.6s;
+  }
 }
+*/
 
 
 
@@ -936,4 +971,142 @@ main.home-page {
 
 .home-page > :not(.hero) {
   margin-inline: var(--page-gutter);
+}
+
+
+
+
+
+/* ---------- HOME: FULL-SCREEN SCROLL ---------- */
+:root { --header-height: 64px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.home-page) {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: var(--header-height);
+  }
+  .home-page > .hero,
+  .home-page > .intro,
+  .home-page > .details {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .home-page ~ .site-footer {
+    scroll-snap-align: end;
+  }
+}
+
+.home-page > .intro {
+  margin: 0;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+  display: flex;
+  align-items: center;
+  padding: 3rem clamp(1.5rem, 6vw, 6rem);
+  background: var(--color-neutral); /* #34495e */
+}
+.intro p {
+  max-width: 34ch;
+  font-size: clamp(1.5rem, 4vw, 3.25rem);
+  line-height: 1.3;
+  text-align: left;
+}
+
+.details {
+  min-height: calc(100svh - var(--header-height));
+}
+.details > section {
+  padding-block: clamp(1rem, 4vw, 3rem);
+}
+.details > section + section {
+  border-top: 1px solid #444;
+}
+
+
+/* PARALLAX EFFECT - Hero photo stays still while content scrolls over it */
+@media (prefers-reduced-motion: no-preference) {
+  .home-page > .hero {
+    clip-path: inset(0); /* only show the photo inside the hero's area */
+  }
+  .home-page .home-hero {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    height: calc(100vh - var(--header-height));
+  }
+}
+
+
+
+/* Hero words fade in one at a time */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title span {
+    animation: word-in 0.8s ease both;
+  }
+  .hero-title span:nth-of-type(1) { animation-delay: 0.2s; }
+  .hero-title span:nth-of-type(2) { animation-delay: 0.8s; }
+  .hero-title span:nth-of-type(3) { animation-delay: 1.4s; }
+}
+
+@keyframes word-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+
+/* ---------- HOME: EDITORIAL PANELS ---------- */
+.home-page > .details {
+  margin: 0;
+}
+.details .feature {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  border: 0;
+}
+.details .feature img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0;
+}
+.details .feature div {
+  padding: 2.5rem clamp(1.5rem, 6vw, 6rem) 3.5rem;
+}
+
+/* Headings echo the hero title */
+.details h2 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: white;
+}
+.details h2::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 6px;
+  margin-bottom: 1.25rem;
+  background: var(--section-color);
+}
+.details .feature p {
+  max-width: 36ch;
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  line-height: 1.5;
+}
+
+/* "Where?" closes the page */
+.details > section:last-child {
+  padding: 4rem clamp(1.5rem, 6vw, 6rem);
+}
+
+/* Wide screens: tall photos, no gutters */
+@media (min-width: 768px) {
+  .details .feature img {
+    aspect-ratio: auto;
+    height: clamp(360px, 75vh, 720px);
+  }
 }
