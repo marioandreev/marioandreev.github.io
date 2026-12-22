@@ -570,7 +570,7 @@ address {
     grid-template-columns: 1fr 1fr;
     gap: 3rem;
   }
-  .feature--flip img {
+  .feature:not(.feature--flip) img {
     order: 2;
   }
 }
@@ -1106,6 +1106,44 @@ main.home-page {
 /* Wide screens: tall photos, no gutters */
 @media (min-width: 768px) {
   .details .feature img {
+    aspect-ratio: auto;
+    height: clamp(360px, 75vh, 720px);
+  }
+}
+
+
+/* ---------- HOME: SNAP EACH PANEL ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .home-page > .details {
+    scroll-snap-align: none;
+  }
+  .details .feature {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .details .feature:first-of-type {
+    scroll-snap-align: start;
+  }
+}
+
+
+
+/* ---------- HOME: MAP ---------- */
+.details > section.location {
+  padding: 0;
+}
+.location iframe {
+  width: 100%;
+  aspect-ratio: 4 / 3; /* same shape as the photos on phones */
+  border: 0;
+}
+.location address {
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+}
+
+@media (min-width: 768px) {
+  .location iframe {
+    order: 2; /* map on the right */
     aspect-ratio: auto;
     height: clamp(360px, 75vh, 720px);
   }
